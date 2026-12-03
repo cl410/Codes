@@ -1,1 +1,857 @@
+/* YOUTUBE */
 
+
+/* Contenedor principal */
+.yt-jens-wrap {
+  max-width: 620px;
+  margin: 18px auto;
+  background: #0f0f0f;
+  color: #f1f1f1;
+  font-family: 'Roboto', sans-serif;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #272727;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+  text-align: left;
+  line-height: 1.4;
+}
+
+/* Barra superior */
+.yt-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 16px;
+  border-bottom: 1px solid #222;
+}
+
+.yt-logo {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: -0.4px;
+  color: #f1f1f1;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.yt-logo i {
+  color: #ff0000;
+  font-size: 18px;
+}
+
+.yt-search {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #121212;
+  border: 1px solid #303030;
+  border-radius: 20px;
+  padding: 4px 12px;
+  width: 42%;
+  font-size: 11px;
+  color: #888;
+}
+
+.yt-user-icons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.yt-mini-av {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #333 center / cover;
+}
+
+/* Banner */
+.yt-banner {
+  height: 120px;
+  background: #1c1c1c center / cover;
+  position: relative;
+}
+
+.yt-banner-links {
+  position: absolute;
+  bottom: 8px;
+  right: 12px;
+  background: rgba(15, 15, 15, 0.85);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 10px;
+  display: flex;
+  gap: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.yt-banner-links i {
+  color: #aaa;
+  margin-right: 4px;
+}
+
+/* Cabecera y avatar */
+.yt-header {
+  display: flex;
+  gap: 18px;
+  padding: 16px 20px 14px;
+  align-items: center;
+}
+
+.yt-avatar {
+  width: 156px;
+  height: 156px;
+  min-width: 156px;
+  border-radius: 50%;
+  background: #272727 center / cover;
+  border: 2px solid #272727;
+}
+
+.yt-info {
+  flex: 1;
+  min-height: 156px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.yt-info h1 {
+  margin: 0 0 3px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #f1f1f1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.yt-info h1 i {
+  font-size: 14px;
+  color: #aaa;
+}
+
+.yt-meta {
+  font-size: 12px;
+  color: #aaa;
+  margin-bottom: 6px;
+}
+
+.yt-bio {
+  font-size: 13px;
+  color: #ccc;
+  margin: 0 0 10px;
+  max-width: 400px;
+}
+
+.yt-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Botón suscripción */
+.yt-sub-toggle {
+  display: none !important;
+}
+
+.yt-btn-sub {
+  background: #ff0000;
+  color: #f1f1f1;
+  padding: 6px 14px;
+  border-radius: 18px;
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.yt-btn-sub:hover {
+  background: #cc0000;
+}
+
+/* Estado por defecto (sin marcar): campana llena + "Suscrito" */
+.yt-btn-sub .yt-bell-sub,
+.yt-btn-sub .yt-sub-text-sub {
+  display: inline-flex !important;
+  align-items: center;
+}
+
+.yt-btn-sub .yt-bell-unsub,
+.yt-btn-sub .yt-sub-text-unsub {
+  display: none !important;
+}
+
+/* Estado marcado (:checked): campana contorno + "Suscribirse" */
+.yt-sub-toggle:checked + .yt-btn-sub {
+  background: #f1f1f1;
+  color: #0f0f0f;
+}
+
+.yt-sub-toggle:checked + .yt-btn-sub:hover {
+  background: #d9d9d9;
+}
+
+.yt-sub-toggle:checked + .yt-btn-sub .yt-bell-sub,
+.yt-sub-toggle:checked + .yt-btn-sub .yt-sub-text-sub {
+  display: none !important;
+}
+
+.yt-sub-toggle:checked + .yt-btn-sub .yt-bell-unsub,
+.yt-sub-toggle:checked + .yt-btn-sub .yt-sub-text-unsub {
+  display: inline-flex !important;
+  align-items: center;
+}
+
+/* Pestañas */
+.yt-tabs {
+  display: flex;
+  gap: 18px;
+  padding: 0 20px;
+  border-bottom: 1px solid #272727;
+  font-size: 13px;
+  font-weight: 500;
+  color: #aaa;
+  overflow-x: auto;
+}
+
+.yt-tabs span {
+  padding: 9px 0;
+  cursor: pointer;
+  white-space: nowrap;
+  position: relative;
+}
+
+.yt-tabs span:hover,
+.yt-tabs span.active {
+  color: #f1f1f1;
+}
+
+.yt-tabs span.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #f1f1f1;
+}
+
+/* Video destacado */
+.yt-featured {
+  display: flex;
+  gap: 14px;
+  padding: 16px 20px;
+  border-bottom: 1px solid #272727;
+}
+
+.yt-feat-player {
+  width: 260px;
+  min-width: 260px;
+  height: 146px;
+  border-radius: 8px;
+  background: #181818;
+  overflow: hidden;
+  border: 1px solid #262626;
+}
+
+.yt-feat-player iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.yt-badge-feat {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #ff4e45;
+  letter-spacing: 0.5px;
+  display: block;
+  margin-bottom: 3px;
+}
+
+.yt-feat-details h2 {
+  margin: 0 0 4px;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: #f1f1f1;
+  text-decoration: none;
+  border: 0;
+}
+
+.yt-feat-stats {
+  font-size: 11.5px;
+  color: #aaa;
+  margin-bottom: 7px;
+}
+
+.yt-feat-details p {
+  font-size: 12px;
+  color: #ccc;
+  margin: 0;
+  line-height: 1.45;
+}
+
+/* Cuadrícula de videos */
+.yt-section-title {
+  padding: 14px 20px 10px;
+  font-size: 15px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.yt-section-title i {
+  font-size: 11px;
+  color: #aaa;
+}
+
+.yt-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: 10px;
+  row-gap: 22px;
+  padding: 0 20px 20px;
+}
+
+/* Hover del video */
+.yt-card {
+  padding: 6px;
+  margin: -6px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background-color 0.18s ease;
+}
+
+.yt-card:hover {
+  background-color: #272727;
+}
+
+.yt-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  background: #222 center / cover;
+  position: relative;
+  margin-bottom: 8px;
+  overflow: hidden;
+  transition: border-radius 0.18s ease;
+}
+
+.yt-card:hover .yt-thumb {
+  border-radius: 0;
+}
+
+.yt-duration {
+  position: absolute;
+  bottom: 6px;
+  right: 6px;
+  background: rgba(15, 15, 15, 0.85);
+  color: #f1f1f1;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 1px 4px;
+  border-radius: 4px;
+  z-index: 2;
+  transition: opacity 0.15s ease;
+}
+
+.yt-hover-controls {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  opacity: 0;
+  transform: translateY(-2px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  z-index: 3;
+}
+
+.yt-card:hover .yt-hover-controls {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.yt-card:hover .yt-duration {
+  opacity: 0;
+}
+
+.yt-mini-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  background: rgba(15, 15, 15, 0.88);
+  color: #f1f1f1;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease;
+}
+
+.yt-mini-btn:hover {
+  background: #0f0f0f;
+}
+
+.yt-card-body h3,
+.yt-card-body h3 a {
+  margin: 0 0 3px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #f1f1f1;
+  text-decoration: none !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.yt-card-meta {
+  font-size: 11px;
+  color: #aaa;
+}
+
+
+
+/* SUSCRIPCIÓN, ME GUSTA Y COMENTARIO */
+
+
+/* Base */
+.yt-mini-box {
+  max-width: 475px;
+  margin: 14px auto;
+  background: #0f0f0f;
+  color: #ccc;
+  font-family: 'Roboto', sans-serif;
+  border-radius: 12px;
+  border: 1px solid #272727;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+  text-align: left;
+  line-height: 1.4;
+  overflow: hidden;
+}
+
+.yt-user-link {
+  color: inherit;
+  text-decoration: none;
+  font-weight: 700;
+  transition: color 0.15s ease;
+}
+
+.yt-user-link:hover {
+  color: #ff4e45;
+}
+
+.yt-av,
+.yt-comment-av {
+  width: 50px;
+  height: 50px;
+  min-width: 50px;
+  border-radius: 50%;
+  background: #272727 center / cover;
+}
+
+/* Nueva suscripción */
+.yt-event-row,
+.yt-like-video-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+}
+
+.yt-event-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.yt-event-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: #ff4e45;
+  margin-bottom: 2px;
+}
+
+.yt-event-text {
+  margin: 0;
+  font-size: 14px;
+}
+
+.yt-event-sub {
+  font-size: 11px;
+  color: #aaa;
+  margin-top: 2px;
+}
+
+.yt-pill-badge {
+  padding: 5px 11px;
+  border-radius: 16px;
+  background: #ff4e45;
+  color: #f1f1f1;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Me gusta en un video */
+.yt-like-video-title {
+  margin: 0 0 3px;
+  font-size: 14px;
+  font-weight: 700;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.yt-like-video-meta {
+  font-size: 11px;
+  color: #aaa;
+}
+
+/* Comentario */
+.yt-comment-card {
+  display: flex;
+  gap: 12px;
+  padding: 16px 18px;
+}
+
+.yt-comment-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.yt-comment-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+  font-size: 13px;
+}
+
+.yt-comment-author {
+  font-weight: 700;
+}
+
+.yt-comment-time {
+  font-size: 11px;
+  color: #aaa;
+}
+
+.yt-comment-text {
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.yt-comment-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: #aaa;
+}
+
+.yt-like-static {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 14px;
+  color: #ccc;
+  user-select: none;
+}
+
+
+
+/* Video subido */
+.yt-upload-box {
+  max-width: 495px;
+  margin: 14px auto;
+  background: #0f0f0f;
+  color: #ccc;
+  font-family: 'Roboto', sans-serif;
+  border-radius: 12px;
+  border: 1px solid #272727;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+  text-align: left;
+  line-height: 1.4;
+  overflow: hidden;
+}
+
+.yt-upload-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+}
+
+.yt-upload-av {
+  width: 50px;
+  height: 50px;
+  min-width: 50px;
+  border-radius: 50%;
+  background: #272727 center / cover;
+}
+
+.yt-upload-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.yt-upload-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: #ff4e45;
+  margin-bottom: 2px;
+}
+
+.yt-upload-user {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.yt-upload-user a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.yt-upload-user a:hover {
+  color: #ff4e45;
+}
+
+.yt-upload-time {
+  font-size: 11px;
+  color: #aaa;
+  margin-top: 2px;
+}
+
+.yt-upload-player {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #181818;
+  border-top: 1px solid #272727;
+  border-bottom: 1px solid #272727;
+}
+
+.yt-upload-player iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.yt-upload-body {
+  padding: 12px 16px 14px;
+}
+
+.yt-upload-title {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.yt-upload-desc {
+  margin: 0 0 10px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.yt-upload-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid #272727;
+  font-size: 13px;
+}
+
+.yt-upload-views {
+  color: #ccc;
+}
+
+.yt-upload-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.yt-upload-like-btn,
+.yt-upload-share-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 26px;
+  padding: 4px 10px;
+  border-radius: 14px;
+  background: #272727;
+  color: #ccc;
+  font-weight: 700;
+  user-select: none;
+  box-sizing: border-box;
+}
+
+
+/* SUBIR UN VIDEO */
+
+/* Video subido */
+.yt-upload-box {
+  max-width: 495px;
+  margin: 14px auto;
+  background: #0f0f0f;
+  color: #ccc;
+  font-family: 'Roboto', sans-serif;
+  border-radius: 12px;
+  border: 1px solid #272727;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+  text-align: left;
+  line-height: 1.4;
+  overflow: hidden;
+}
+
+.yt-upload-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+}
+
+.yt-upload-av {
+  width: 50px;
+  height: 50px;
+  min-width: 50px;
+  border-radius: 50%;
+  background: #272727 center / cover;
+}
+
+.yt-upload-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.yt-upload-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: #ff4e45;
+  margin-bottom: 2px;
+}
+
+.yt-upload-user {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.yt-upload-user a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.yt-upload-user a:hover {
+  color: #ff4e45;
+}
+
+.yt-upload-time {
+  font-size: 11px;
+  color: #aaa;
+  margin-top: 2px;
+}
+
+.yt-upload-player {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #181818;
+  border-top: 1px solid #272727;
+  border-bottom: 1px solid #272727;
+}
+
+.yt-upload-player iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.yt-upload-body {
+  padding: 12px 16px 14px;
+}
+
+.yt-upload-title {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.yt-upload-desc {
+  margin: 0 0 10px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.yt-upload-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid #272727;
+  font-size: 13px;
+}
+
+.yt-upload-views {
+  color: #ccc;
+}
+
+.yt-upload-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.yt-upload-like-btn,
+.yt-upload-share-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 26px;
+  padding: 4px 10px;
+  border-radius: 14px;
+  background: #272727;
+  color: #ccc;
+  font-weight: 700;
+  user-select: none;
+  box-sizing: border-box;
+}
